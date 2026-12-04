@@ -44,7 +44,7 @@ game, and gives you an overlay for TikTok LIVE Studio or OBS. No event limits, n
 
 <img src="images/app-stream-roulette.png" width="49%" alt="Chaos Roulette on the overlay: the game spins the wheel and lands on Ice roads, and the HUD lists the rules running"> <img src="images/app-live-dark.png" width="49%" alt="The Live page in the dark theme, during Zombie Apocalypse">
 
-<img src="images/app-settings.png" width="49%" alt="Settings: the TikTok name, the optional Euler Stream key, the theme and the overlay port"> <img src="images/app-games-dark.png" width="49%" alt="Games in the dark theme: GTA V with 53 effects and 16 challenges">
+<img src="images/app-settings.png" width="49%" alt="Settings: the TikTok name, the theme and the overlay port"> <img src="images/app-games-dark.png" width="49%" alt="Games in the dark theme: GTA V with 53 effects and 16 challenges">
 
 ---
 
@@ -71,10 +71,9 @@ Nothing. There is no limit on events or presets and no watermark. The gift spinn
 No Playzy account, ever. Playzy needs only your TikTok name. It never asks for your TikTok password.
 
 **How does it read my LIVE?**
-TikTok has no public API for LIVE events. Playzy uses the open-source [TikTokLive](https://github.com/isaackogan/TikTokLive)
-library, which signs each connection through the [Euler Stream](https://www.eulerstream.com) service. The free signing
-has a rate limit: connect and disconnect many times and Playzy waits 3 minutes. A free key from Euler Stream removes
-that. When TikTok changes its site, connecting can break until the library catches up.
+TikTok has no public API for LIVE events. Playzy connects to your LIVE the way the TikTok website does for a visitor
+who is not logged in, and reads the gifts, likes and chat itself. There is no key, no sign-up and no limit on how often
+you connect. When TikTok changes its site, connecting can break until Playzy is updated.
 
 **Can I get banned in GTA V?**
 Use Playzy only in Story Mode. Mods in GTA Online get accounts banned, and the script doesn't stop you going online.
@@ -87,7 +86,7 @@ No. You go live with TikTok LIVE Studio or OBS as before. Playzy reads the LIVE,
 overlay on your own PC.
 
 **Does it phone home?**
-No telemetry and no analytics. Playzy connects to TikTok (through TikTokLive and Euler Stream), to GitHub to look for
+No telemetry and no analytics. Playzy connects to TikTok, to GitHub to look for
 updates, and to the Minecraft servers and webhooks you set up. Details are in the [privacy policy](privacy-policy.html).
 
 **Windows says "Windows protected your PC". Is it safe?**

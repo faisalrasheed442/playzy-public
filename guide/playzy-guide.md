@@ -115,19 +115,16 @@ Open **Settings**.
 ![Settings: the TikTok card](images/settings-tiktok.png)
 
 1. **Your TikTok name:** the name in your TikTok link, `tiktok.com/@your_name`, without the @. You can also paste the whole link; Playzy keeps only the name.
-2. **Sign API key:** optional. Leave it empty to start. See [below](#why-there-is-a-sign-api-key) for what it is.
-3. **Connect by itself when Playzy starts:** on by default. Playzy then connects every time it opens.
-4. Click **Save & connect**.
+2. **Connect by itself when Playzy starts:** on by default. Playzy then connects every time it opens.
+3. Click **Save & connect**.
 
 If you are not LIVE yet, the status says **Waiting for you to go LIVE**. That is normal. Playzy keeps trying by itself: after 15 seconds at first, then less often, and at most every 3 minutes. When it is connected, the status says **Connected** with your name.
 
 After the first connection, Playzy knows the gift names and prices for your region. From then on, the rule editor suggests gift names as you type.
 
-### Why there is a Sign API key
+### How Playzy reads your LIVE
 
-TikTok has no public way for apps to read LIVE gifts. Playzy uses [TikTokLive](https://github.com/isaackogan/TikTokLive), an open-source library, to connect the same way the TikTok website does. Each connection has to be signed first, and TikTokLive asks the [Euler Stream](https://www.eulerstream.com) signing service to do that.
-
-The free signing has a limit on how often you can connect. If you connect and disconnect many times in a row, Playzy says **"TikTok sign server is busy"** and waits 3 minutes before it tries again. A free key from [eulerstream.com](https://www.eulerstream.com) removes that limit. Paste it into **Sign API key** and click **Save & connect** again.
+TikTok has no public way for apps to read LIVE gifts. Playzy connects to your LIVE the same way the TikTok website does for a viewer who is not logged in, and reads the gifts, likes and chat from it. There is no account, key or sign-up, and no limit on how often you connect.
 
 ### The rest of Settings
 
@@ -627,7 +624,7 @@ The order that works:
 3. **Open TikTok LIVE Studio** (or OBS) with the overlay added, and **go LIVE**.
 4. The Live page says **LIVE @your_name** once Playzy has connected. If you turned off Connect by itself, click **Connect to TikTok**.
 
-If Playzy has been waiting a long time, it only looks every few minutes. To connect right away, click **Disconnect**, then **Connect to TikTok**. Don't do that over and over: the free signing service then makes you wait ([section 4](#why-there-is-a-sign-api-key)).
+If Playzy has been waiting a long time, it only looks every few minutes. To connect right away, click **Disconnect**, then **Connect to TikTok**.
 
 When you end the LIVE, Playzy says the LIVE ended and waits for the next one.
 
@@ -984,15 +981,12 @@ When the game isn't running, the line under the challenge buttons says so:
 
 **"@your_name is not LIVE yet"**: Playzy connects to a LIVE that is already running. Go LIVE first. Playzy tries again by itself, and waits a little longer each time (at most 3 minutes). Check that the name in Settings is your own TikTok name.
 
-![The free signing service is busy](images/tiktok-busy.png)
-
-**"TikTok sign server is busy"**: the free signing service limits how often you can connect. Playzy waits 3 minutes and tries again. Don't press Connect and Disconnect over and over. A free key from [eulerstream.com](https://www.eulerstream.com) in **Settings > Sign API key** removes the limit ([section 4](#why-there-is-a-sign-api-key)).
+**"TikTok blocked the room lookup"** or **"TikTok refused the connection"**: TikTok turned the connection away for a moment. Playzy tries again by itself, a little later each time.
 
 | Problem | What to do |
 |---|---|
 | **"No TikTok user @…"** | The name is spelled wrong. Use the name from your link, `tiktok.com/@your_name`. Playzy tries again in 5 minutes, or click **Save & connect** after fixing it. |
-| **"This LIVE is age-restricted"** | TikTok doesn't share events from age-restricted LIVEs, so Playzy can't read them. |
-| **"Connection problem: …"** | A network problem, or TikTok changed something. Playzy keeps trying. If it keeps happening after a TikTok change, the TikTokLive library may need an update, and so will Playzy. |
+| **"Connection problem: …"** | A network problem, or TikTok changed something. Playzy keeps trying. If it keeps happening after a TikTok change, Playzy needs an update. |
 | **A gift does nothing** | Check the gift name in the rule. It has to match the name TikTok uses in your region. After your first connection, the rule editor suggests the right names. Check the rule is ticked **On**, and that its preset is the one in use. |
 | **Gifts arrive late** | The rule has a cooldown, so gifts wait their turn. Look at **Actions** on the Live page, and lower the cooldown if you like. During a GTA V challenge's setup and countdown, gifts also wait until the round starts. |
 | **A GTA V gift does something else** | The challenge that is running doesn't take that gift, so it runs the challenge's stand-in. The Actions list says *(instead of …)*. See [which gifts work in each challenge](#which-gifts-work-in-each-challenge). |
@@ -1066,7 +1060,7 @@ When you ask for help, send `playzy.log`. It has no passwords in it: Playzy neve
 ## 21. Privacy and where your files are
 
 - **No account, no analytics, no tracking.** Playzy has nothing to sign up for and sends nothing about you to zylio.
-- **TikTok:** Playzy reads your LIVE with the open-source TikTokLive library, using only your TikTok name. The library asks the [Euler Stream](https://www.eulerstream.com) signing service to sign each connection, so your TikTok name goes to Euler Stream, and your Sign API key if you added one.
+- **TikTok:** Playzy reads your LIVE straight from TikTok, the way the TikTok website does for a visitor who is not logged in, using only your TikTok name. Nothing goes through anyone else's server.
 - **Updates:** Playzy asks GitHub whether a newer version exists. Nothing is downloaded until you click.
 - **Local only:** the overlay and the Mod SDK answer only your own PC (`127.0.0.1`). So does the GTA V script, on port 8766 (or the next free one).
 - **Minecraft and webhooks** connect only to the addresses you type.
@@ -1136,4 +1130,4 @@ Yes. **Export…** on the Presets page saves it as a `.json` file. Your friend c
 - **Website:** [zylio.net/software/playzy](https://zylio.net/software/playzy)
 - **Downloads and what's new:** [the releases page](https://github.com/faisalrasheed442/playzy-public/releases)
 
-Playzy is free and made by one person at zylio. Thanks to the people behind TikTokLive, ScriptHookV and ScriptHookVDotNet, which make it possible.
+Playzy is free and made by one person at zylio. Thanks to the people behind PirateTok, tiklive, ScriptHookV and ScriptHookVDotNet, which make it possible.

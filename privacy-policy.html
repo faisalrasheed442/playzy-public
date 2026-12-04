@@ -73,9 +73,9 @@
     <header>
       <span class="eyebrow">Privacy policy</span>
       <h1>Playzy collects nothing about you.</h1>
-      <p class="sub">Playzy has to go online to read your TikTok LIVE, and it uses a signing service to do that. This page
+      <p class="sub">Playzy has to go online to read your TikTok LIVE. This page
         lists every connection Playzy makes and why. Nothing else is sent anywhere.</p>
-      <span class="updated">Last updated 13 October 2026</span>
+      <span class="updated">Last updated 4 December 2026</span>
     </header>
 
     <section class="badges" aria-label="Privacy highlights">
@@ -95,15 +95,10 @@
       <h2>Every connection Playzy makes</h2>
       <ul>
         <li><strong>Your TikTok LIVE.</strong> When you connect, Playzy reads your LIVE's public events (gifts, likes,
-          follows, shares, joins, chat and the viewer count) with <a href="https://github.com/isaackogan/TikTokLive">TikTokLive</a>,
-          an open-source library. It connects to TikTok's servers the way the TikTok website does, using only the TikTok
+          follows, shares, joins, chat and the viewer count) straight from TikTok. It connects to TikTok's servers the
+          way the TikTok website does for a visitor who is not logged in, using only the TikTok
           name you typed in Settings. Playzy never asks for your TikTok password and never logs in to your account.
           TikTok's own privacy policy applies to your LIVE.</li>
-        <li><strong>The Euler Stream signing service.</strong> TikTok requires each connection to be signed. TikTokLive asks
-          the <a href="https://www.eulerstream.com">Euler Stream</a> signing service to do that, so your TikTok name, the
-          LIVE Playzy connects to, and your IP address reach Euler Stream every time Playzy connects. If you add a Sign API
-          key in Settings, that key is sent to Euler Stream too. Euler Stream's own terms and privacy policy apply to what
-          it receives.</li>
         <li><strong>Gift pictures and profile pictures.</strong> The overlay shows gift pictures and viewers' profile pictures,
           which load from TikTok's image servers into TikTok LIVE Studio or OBS. The Playzy window itself shows initials
           and never loads them.</li>
@@ -148,7 +143,7 @@
 
     <div class="card">
       <h2>What stays on your computer</h2>
-      <p>Playzy keeps its settings (including your TikTok name and Sign API key), presets, the gift list it learns from your
+      <p>Playzy keeps its settings (including your TikTok name), presets, the gift list it learns from your
         LIVE, and its logs in <code>%LOCALAPPDATA%\Playzy</code>. The GTA V script keeps its settings, score and log in your
         GTA V <code>scripts</code> folder. Only you can see them. Logs never leave your computer unless you send one to us
         yourself.</p>
