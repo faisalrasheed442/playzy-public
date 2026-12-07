@@ -942,7 +942,7 @@ These pictures come from the app with a stand-in game, not from a real round.
 |---|---|
 | `[Chiliad]` | `TargetRadius` (25), `StartVehicle` (empty: on foot) |
 | `[Hiking]` | `TargetRadius` (25) |
-| `[KillMe]` | `Seconds` (300) |
+| `[KillMe]` | `Seconds` (600) |
 | `[LastStand]` | `Waves` (10) |
 | `[Taxi]` | `Goal` (10 fares), `Vehicle` (taxi) |
 | `[MegaRamp]` | `Height` (110), `Goal` (150 m), `Vehicle` (t20) |
@@ -962,6 +962,8 @@ These pictures come from the app with a stand-in game, not from a real round.
 | `[TeamWar]` | `RedBots` (6), `BlueBots` (3), `MaxBlue` (8), `MaxJoins` (12) |
 
 `[ChallengeEffects]` decides which gifts each challenge takes ([above](#which-gifts-work-in-each-challenge)).
+
+**Player health** (`[Health]`) is set in the game's menu: **F7 > Player Health Settings**. Switch **Custom health** on and choose a maximum from 1,000 to 60,000 HP in steps of 1,000 (hold the key to go faster). It works in every challenge and in free play: damage, heals and deaths use it, and the health bar and overlays show it as a percentage. The menu saves `Enabled` and `Max`; **Reset to default health** goes back to GTA's normal health.
 
 > **Updating from an older Playzy?** Playzy updates the script by itself, but it keeps your old `PlayzyGTA.ini`. That file keeps working; the new challenges use their built-in settings. To get the new sections, click **Update the Playzy script** on the Games page and choose **Use the defaults**. That resets the whole file, so write down anything you changed first.
 
